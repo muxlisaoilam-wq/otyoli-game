@@ -3586,7 +3586,7 @@ function View(o){
  S.bindInput();S.resize();
 }
 View.prototype.destroy=function(){this.alive=0;cancelAnimationFrame(this.raf);try{const x=this.gl.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){}this.cv.remove()};
-View.prototype.resize=function(){const S=this,h=S.o.host,r=h.getBoundingClientRect(),d=Math.min(r.width<700?1.5:2,window.devicePixelRatio||1);S.cw=Math.max(1,r.width);S.ch=Math.max(1,r.height);
+View.prototype.resize=function(){const S=this,h=S.o.host,r=h.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);S.cw=Math.max(1,r.width);S.ch=Math.max(1,r.height);
  const W=Math.round(S.cw*d),H=Math.round(S.ch*d);if(S.cv.width!==W||S.cv.height!==H){S.cv.width=W;S.cv.height=H}S.fit=null;S.dirty=1;S.kick()};
 View.prototype.reset=function(){this.yaw=0;this.pitch=this.p0||.9;this.zoom=1;this.dirty=1;this.kick()};
 View.prototype.shake=function(){this.shk=performance.now();this.kick()};
@@ -3594,7 +3594,7 @@ View.prototype.shake=function(){this.shk=performance.now();this.kick()};
 View.prototype.set=function(st){const S=this;S.state=st;if(st.n!==S.n){S.n=st.n;S.fit=null}S.pieces=st.pieces||[];S.labels=st.labels||[];
  if(st.anim){const a=st.anim;S.anim={f:a.f,t:a.t,cap:a.cap,t0:performance.now(),dur:a.dur||300};const n=S.n,dx=(a.t%n)-(a.f%n),dz=Math.floor(a.t/n)-Math.floor(a.f/n);S.face=Math.atan2(-dz,dx)}
  S.paintTex();S.dirty=1;S.kick()};
-View.prototype.paintTex=function(){const S=this,st=S.state||{},n=S.n,F=S.F,U=n+2*F,dpr=Math.min(2,window.devicePixelRatio||1),want=S.cw>=700&&S.cw*dpr>760?2048:1024,c=S.sc;
+View.prototype.paintTex=function(){const S=this,st=S.state||{},n=S.n,F=S.F,U=n+2*F,dpr=Math.min(2,window.devicePixelRatio||1),want=S.cw*dpr>760?2048:1024,c=S.sc;
  if(c.width!==want){c.width=c.height=want}const x=c.getContext('2d'),k=want/U,ox=F*k,cs=k;
  /* yog'och ramka */
  const g=x.createLinearGradient(0,0,want,want);g.addColorStop(0,'#fff0b0');g.addColorStop(.3,'#e8b440');g.addColorStop(.55,'#b8790f');g.addColorStop(.8,'#f2c955');g.addColorStop(1,'#c98a12');x.fillStyle=g;x.fillRect(0,0,want,want);
@@ -6328,4 +6328,4 @@ heroImg();setTimeout(heroImg,600);setTimeout(fitTx,800);setTimeout(fitTx,2500);s
 }catch(e){console.log('v400',e)}})();
 </script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-</script><script>document.documentElement.classList.add("rdy")</script></body></html>
+</script><style id="v349tg">html.nd.tg body #s1,html.nd.tg body #s2{justify-content:flex-start!important;padding-top:6px!important}</style><script>document.documentElement.classList.add("rdy")</script></body></html>
